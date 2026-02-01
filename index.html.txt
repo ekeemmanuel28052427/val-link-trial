@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question for You ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fff0f3; /* Soft Pink */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #main-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .gif-container img {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #noBtn {
+            background-color: #f8f9fa;
+            color: #ff4d6d;
+            border: 2px solid #ff4d6d;
+            position: relative;
+        }
+
+        /* Success Screen Styling */
+        .hidden {
+            display: none;
+        }
+
+        #success-msg {
+            color: #ff4d6d;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-card">
+        <div id="question-section">
+            <div class="gif-container">
+                <!-- You can change this GIF link to any cute one you find -->
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ3bm9qZ3RreHdubm5ueGZ3bm9qZ3RreHdubm5ueGZ3bm9qJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/3orieTfp1MeFLiBQR2/giphy.gif" alt="Cute bear">
+            </div>
+            <h1 id="question-text">Will you be my Valentine, Beautiful? ❤️</h1>
+            <div class="btn-container">
+                <button id="yesBtn" onclick="celebrate()">Yes!</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div id="success-section" class="hidden">
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ3bm9qZ3RreHdubm5ueGZ3bm9qZ3RreHdubm5ueGZ3bm9qJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/26hpKSUWJpB6zX6Eg/giphy.gif" alt="Love">
+            </div>
+            <h1 id="success-msg">Yay! See you on the 14th! 🥰💃🏾</h1>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const questionSection = document.getElementById('question-section');
+        const successSection = document.getElementById('success-section');
+
+        // The "Dodge" Logic
+        const moveButton = () => {
+            // Get viewport dimensions
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        };
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Prevents accidental clicks on mobile
+            moveButton();
+        });
+
+        function celebrate() {
+            questionSection.classList.add('hidden');
+            successSection.classList.remove('hidden');
+            // You can add a WhatsApp notification trigger here later
+        }
+    </script>
+</body>
+</html>
